@@ -87,13 +87,13 @@ freq:o.config.frequency,workspaceRun:w?w.startedAt:null,workspaceFailed:res.filt
     except Exception: return {"error": (err or out or "no answer")[:120]}
 
 def check_wazuh():
-    # Alerts indexed in the last 6 hours, plus cluster health. A normal day is thousands of alerts, so none
+    # Events indexed in the last 6 hours (Wazuh 5.0), plus cluster health. A normal day is thousands of events, so none
     # means indexing has stopped (as it did from April to October 2026, unnoticed, when the shard limit was hit).
-    q = '{"query":{"range":{"timestamp":{"gte":"now-6h"}}}}'
+    q = '{"query":{"range":{"@timestamp":{"gte":"now-6h"}}}}'
     script = ("C='--cert /etc/wazuh-indexer/certs/admin.pem --key /etc/wazuh-indexer/certs/admin-key.pem "
               "--cacert /etc/wazuh-indexer/certs/root-ca.pem'; "
               "sudo curl -s $C https://127.0.0.1:9200/_cluster/health; echo; "
-              f"sudo curl -s $C -H 'Content-Type: application/json' 'https://127.0.0.1:9200/wazuh-alerts-*/_count' -d '{q}'")
+              f"sudo curl -s $C -H 'Content-Type: application/json' 'https://127.0.0.1:9200/wazuh-events-v5*/_count' -d '{q}'")
     rc, out, err = ssh("wazuh", script)
     try:
         health, count = [json.loads(l) for l in out.splitlines()[:2]]
