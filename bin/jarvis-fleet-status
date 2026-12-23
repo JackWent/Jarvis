@@ -16,7 +16,7 @@ from datetime import datetime, timezone
 
 SERVERS = ["proxmox", "gitlab-host", "gitlab-runner", "containers", "web-server", "bitwarden", "immich", "wazuh",
            "plex", "app", "unifi-server"]
-STOPPED_OK = {"Ubuntu-Desktop", "Win10", "Virtualmin"}   # Proxmox VMs that are normally off (Virtualmin retired 2026-10-15)
+STOPPED_OK = {"Ubuntu-Desktop", "Win10", "Virtualmin", "Wazuh-4x-old"}   # Proxmox VMs that are normally off (Virtualmin retired 2026-10-15; Wazuh-4x-old is the stopped Wazuh 4.14 server kept as a rollback)
 DISK_WARN, STORE_WARN = 85, 85
 
 def sh(cmd, timeout=40):
