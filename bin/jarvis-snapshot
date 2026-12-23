@@ -15,7 +15,7 @@ set -uo pipefail
 # server -> "vmid:expected Proxmox VM name"
 declare -A VMS=(
   [gitlab-host]="100:Gitlab" [app]="101:App" [containers]="103:Containers"
-  [unifi-server]="104:Unifi-Server" [gitlab-runner]="105:Gtilab-Runner" [wazuh]="106:Wazuh"
+  [unifi-server]="104:Unifi-Server" [gitlab-runner]="105:Gtilab-Runner" [wazuh]="113:Wazuh"
   [bitwarden]="107:Bitwarden" [plex]="108:Plex" [virtualmin]="110:Virtualmin" [jarvis]="111:Jarvis" [web-server]="112:Web-Server"
 )
 die() { echo "jarvis-snapshot: $*" >&2; exit 1; }
