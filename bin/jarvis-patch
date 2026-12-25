@@ -5,7 +5,7 @@
 # Log: /var/log/jarvis-patch/<host>-<timestamp>.log
 set -uo pipefail
 
-ALLOWED="gitlab-host gitlab-runner containers web-server bitwarden immich wazuh plex app unifi-server proxmox"
+ALLOWED="gitlab-host gitlab-runner containers web-server bitwarden immich wazuh plex app unifi-server musicassistant proxmox"
 
 phased=false
 if [[ "${1:-}" == --force-phased ]]; then phased=true; shift; fi

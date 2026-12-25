@@ -15,7 +15,7 @@ import json, subprocess, sys, concurrent.futures as cf
 from datetime import datetime, timezone
 
 SERVERS = ["proxmox", "gitlab-host", "gitlab-runner", "containers", "web-server", "bitwarden", "immich", "wazuh",
-           "plex", "app", "unifi-server"]
+           "plex", "app", "unifi-server", "musicassistant"]
 STOPPED_OK = {"Ubuntu-Desktop", "Win10"}   # Proxmox VMs that are normally off
 DISK_WARN, STORE_WARN = 85, 85
 
